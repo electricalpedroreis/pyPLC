@@ -56,8 +56,8 @@ evse_simulate_precharge = yes
 #  dieter: Serial controlled device, which controls the digital outputs. E.g. arduino from https://github.com/uhi22/dieter
 #  beaglebone: GPIO pins of the beagleBone, as used in https://github.com/jsphuebner/pyPLC/tree/beaglebone
 #  celeron55device: Serial controlled device as used in https://openinverter.org/forum/viewtopic.php?p=56192#p56192
-digital_output_device = dieter
-#digital_output_device = beaglebone
+#digital_output_device = dieter
+digital_output_device = beaglebone
 #digital_output_device = celeron55device
 #digital_output_device = mqtt
 
