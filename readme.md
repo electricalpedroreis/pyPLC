@@ -221,6 +221,39 @@ To view the content of the EXI encoded network packages, the Wireshark can be ex
 ## Architecture
 ![architectural overview](doc/pyPlc_architecture.png)
 
+```mermaid
+graph TD
+  A[pyPlc.py - GUI] --> B[pyPlcWorker]
+  C[pevNoGui.py CLI] --> B
+  B --> D[fsmEvse.py]
+  B --> E[fsmPev.py]
+  B --> F[pyPlcHomeplug.py]
+  B --> G[hardwareInterface.py]
+  B --> H[connMgr.py]
+  D --> I[helpers.py]
+  E --> I
+  F --> I
+  G --> I
+  H --> J[configmodule.py]
+  H --> K[addressManager.py]
+
+  subgraph Helpers
+    I
+    J
+    K
+  end
+
+  subgraph Tools
+    L[pcapConverter.py]
+    M[udplog.py]
+    N[demo_pcap.py]
+  end
+  
+  L --> O[pyshark]
+  N --> P[pcap-ct]
+  L --> Q[OpenV2Gx external binary]
+```
+
 ## Hardware preparation
 See [Hardware manual](doc/hardware.md)
 
